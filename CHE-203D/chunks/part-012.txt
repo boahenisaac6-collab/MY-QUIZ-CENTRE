@@ -50,7 +50,34 @@ function home(){
   <div class="stats"><div class="stat"><b>${t.n}</b><span>MCQs</span></div><div class="stat"><b>${t.done}</b><span>Answered</span></div><div class="stat"><b>${pct}%</b><span>Accuracy</span></div></div>
   <div class="sec anim"><h2>Multiple-choice practice</h2>`;
   const F=isFull();
-  if(!F){const pd=Object.keys(ST.presp).length;h+=`<div class="freebox"><div class="fb-tag"><span class="pay-dot"></span>FREE PREVIEW</div><b>Try ${PREVIEW_N} sample questions free</b><small>Full model solutions included · ${pd}/${PREVIEW_N} answered</small><button class="btn pri" style="width:100%;margin-top:12px" onclick="startPreview()">${pd?'Continue':'Start'} free preview ›</button></div>`+payCard()+`<button class="btn" style="width:100%;margin:2px 0 6px;background:rgba(255,255,255,.14)" onclick="location.hash='#pay'">📝 Register · 🔑 Unlock with my PIN</button>`}
+  if(!F){const pd=Object.keys(ST.presp).length;h+=`<style>
+  .entry-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:16px 0 22px}
+  .entry-card{position:relative;overflow:hidden;border-radius:22px;padding:20px 18px 18px;border:1px solid rgba(255,255,255,.18);background:linear-gradient(145deg,rgba(255,255,255,.13),rgba(255,255,255,.055));box-shadow:0 12px 30px rgba(0,0,0,.16);animation:entryFloat 3.8s ease-in-out infinite}
+  .entry-card:before{content:'';position:absolute;inset:-60% auto auto -30%;width:75%;height:120%;background:radial-gradient(ellipse,rgba(255,255,255,.13),transparent 68%);pointer-events:none}
+  .entry-card.free{border-color:rgba(52,211,153,.55);background:linear-gradient(145deg,rgba(16,185,129,.24),rgba(255,255,255,.07))}
+  .entry-card.full{border-color:rgba(96,165,250,.58);background:linear-gradient(145deg,rgba(59,130,246,.25),rgba(255,255,255,.07));animation-delay:.45s}
+  .entry-kicker{display:inline-flex;align-items:center;gap:7px;font-size:10px;letter-spacing:1.5px;font-weight:900;padding:7px 10px;border-radius:30px;background:rgba(255,255,255,.13);margin-bottom:12px}
+  .entry-kicker i{width:7px;height:7px;border-radius:50%;background:#6ee7b7;box-shadow:0 0 12px #6ee7b7;animation:entryBlink 1.8s ease-in-out infinite}
+  .entry-card h3{font-size:clamp(17px,2.3vw,22px);line-height:1.2;margin:0 0 9px;color:#fff}
+  .entry-card p{font-size:13px;line-height:1.55;color:rgba(255,255,255,.82);margin:0 0 12px}
+  .entry-list{list-style:none;padding:0;margin:12px 0 16px;display:grid;gap:7px}
+  .entry-list li{font-size:12px;line-height:1.4;color:rgba(255,255,255,.9);display:flex;gap:7px}
+  .entry-list li:before{content:'✓';color:#86efac;font-weight:900}
+  .entry-action{width:100%;border:0;border-radius:13px;padding:13px 12px;font-weight:900;font-size:14px;color:#08213b;background:#a7f3d0;cursor:pointer;box-shadow:0 5px 16px rgba(0,0,0,.18);transition:transform .2s,filter .2s}
+  .entry-action:hover{transform:translateY(-2px);filter:brightness(1.06)}
+  .entry-card.full .entry-action{background:#bfdbfe;color:#102b52}
+  .entry-note{font-size:11px!important;opacity:.76;margin:10px 0 0!important}
+  @keyframes entryFloat{0%,100%{transform:translateY(0);box-shadow:0 12px 30px rgba(0,0,0,.16)}50%{transform:translateY(-3px);box-shadow:0 16px 34px rgba(0,0,0,.22)}}
+  @keyframes entryBlink{0%,100%{opacity:1}50%{opacity:.35}}
+  @media(max-width:620px){.entry-choices{grid-template-columns:1fr;gap:12px}.entry-card{padding:18px 16px}.entry-card.full{animation-delay:.2s}}
+  @media(prefers-reduced-motion:reduce){.entry-card,.entry-kicker i{animation:none}}
+  </style>
+  <div class="entry-choices">
+   <section class="entry-card free"><div class="entry-kicker"><i></i> START FREE</div><h3>Practice 10 Questions for Free</h3><p>Try the app first. Answer ten sample multiple-choice questions and see instant marking with step-by-step explanations.</p><button class="entry-action" onclick="startPreview()">${pd?'Continue free practice':'Start free practice'} ›</button><p class="entry-note">${pd+' of '+PREVIEW_N+' questions answered'} · No registration required</p></section>
+   <section class="entry-card full"><div class="entry-kicker"><i></i> COMPLETE ACCESS</div><h3>Register Now for Full Access</h3><p>Unlock the complete CHE 203D learning and examination resources.</p><ul class="entry-list">
+    <li>All multiple-choice question banks</li><li>CHE 203D and CHE 207D past examination questions</li><li>${nTh} theory questions with worked model answers</li><li>Timed mock examinations and instant scoring</li><li>Retry mistakes and track your progress</li><li>Complete Physical Chemistry formula sheet</li><li>Instant marking and step-by-step solutions</li>
+   </ul><button class="entry-action" onclick="location.hash='#pay'">Register now · GH₵35 ›</button><p class="entry-note">One registration for full access to all listed resources.</p></section>
+  </div>`}
   else h+=`<div class="fullok">✅ Full access unlocked</div>`;
   DATA.banks.forEach(b=>{const s=bankStats(b);const w=Math.round(100*s.done/s.n);
     h+=`<div class="bank${F?'':' locked'}" style="--c:${b.color}" onclick="location.hash='${F?'#q-'+b.id+'-'+firstUnanswered(b):'#pay'}'"><div class="ic" style="background:${b.color}1a">${b.icon}</div><div class="bd"><b>${b.title}</b><small>${b.sub}</small><div class="bar"><i style="width:${w}%;background:${b.color}"></i></div></div><div class="ct">${F?`<b>${s.done}/${s.n}</b>${s.done?Math.round(100*s.ok/s.done)+'%':'start'}`:'<b>🔒</b>'+s.n+' Qs'}</div></div>`});
