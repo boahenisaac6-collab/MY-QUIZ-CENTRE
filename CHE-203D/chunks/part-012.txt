@@ -197,7 +197,7 @@ const SUPABASE_ANON_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYm
 const API_URL='';
 // If all three are empty the app runs in TEST MODE (data stays on one device only).
 // ==================================================================================
-const PAY={amount:'GH₵ 50',net:'MTN MoMo',num:'0558107526',name:'Sir Sammy',wa:'233558107526',price:50};
+const PAY={amount:'GH₵ 35',net:'MTN MoMo',num:'0558107526',name:'Sir Sammy',wa:'233558107526',price:35};
 const PREVIEW_N=10;
 const ADMIN_H='8225965684693285';
 function cyrb(str,seed){let h1=0xdeadbeef^seed,h2=0x41c6ce57^seed;for(let i=0,ch;i<str.length;i++){ch=str.charCodeAt(i);h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677)}
